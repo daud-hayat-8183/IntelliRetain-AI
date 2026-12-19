@@ -1,0 +1,89 @@
+/* ==========================================================================
+   IntelliRetain AI — Design Tokens (Dark Optical Liquid Glass)
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Core Dark Oceanic Palette */
+  --ir-bg-primary: #060A12;
+  --ir-bg-secondary: #0A1220;
+  --ir-bg-navy: #101C30;
+  --ir-glass-tint-rgb: 23, 40, 62;
+  --ir-ocean-glow: #205A8B;
+  --ir-cyan: #72DDF7;
+  --ir-indigo: #9286ED;
+  --ir-text-primary: #EAF2FC;
+  --ir-text-secondary: #9AAEC5;
+  --ir-text-muted: #768DA7;
+
+  /* Semantic Status Colors */
+  --ir-success: #41D9A8;
+  --ir-warning: #F5B75E;
+  --ir-danger: #FF727E;
+  --ir-info: #72B6FF;
+
+  /* Differentiated Liquid Glass Variants */
+  --ir-nav-bg: rgba(9, 17, 31, 0.74);
+  --ir-nav-blur: 20px;
+  --ir-nav-sat: 165%;
+
+  --ir-metric-bg: rgba(19, 36, 58, 0.44);
+  --ir-metric-blur: 16px;
+  --ir-metric-sat: 175%;
+
+  --ir-chart-bg: rgba(11, 21, 37, 0.62);
+  --ir-chart-blur: 14px;
+  --ir-chart-sat: 150%;
+
+  --ir-ctrl-bg: rgba(21, 41, 66, 0.54);
+  --ir-ctrl-blur: 20px;
+  --ir-ctrl-sat: 180%;
+
+  --ir-dialog-bg: rgba(11, 21, 38, 0.88);
+  --ir-dialog-blur: 22px;
+  --ir-dialog-sat: 155%;
+
+  /* Specular & Edge Illumination Tokens (adapted from nordify & electrikmilk) */
+  --ir-spec-hi: rgba(218, 240, 255, 0.34);
+  --ir-spec-mid: rgba(114, 221, 247, 0.22);
+  --ir-spec-lo: rgba(146, 134, 237, 0.14);
+  --ir-spec-rim: rgba(255, 255, 255, 0.08);
+  --ir-inner-glow: rgba(180, 228, 255, 0.14);
+
+  /* Radii Hierarchy */
+  --ir-radius-sm: 10px;
+  --ir-radius-md: 16px;
+  --ir-radius-lg: 20px;
+  --ir-radius-pill: 999px;
+
+  /* Multi-layer Optical Shadows */
+  --ir-shadow-metric:
+    0 14px 36px rgba(2, 6, 16, 0.48),
+    0 2px 8px rgba(4, 12, 26, 0.36),
+    inset 0 1px 0 rgba(234, 246, 255, 0.22),
+    inset 0 -1px 0 rgba(114, 221, 247, 0.07);
+  --ir-shadow-chart:
+    0 18px 46px rgba(2, 6, 16, 0.54),
+    0 2px 10px rgba(3, 10, 24, 0.32),
+    inset 0 1px 0 rgba(224, 242, 255, 0.16);
+  --ir-shadow-ctrl:
+    0 16px 40px rgba(2, 7, 18, 0.52),
+    inset 0 1px 0 rgba(235, 248, 255, 0.28),
+    inset 0 0 24px rgba(114, 221, 247, 0.05);
+  --ir-shadow-dialog:
+    0 26px 68px rgba(1, 4, 12, 0.72),
+    inset 0 1px 0 rgba(234, 246, 255, 0.26);
+
+  /* Typography & Motion */
+  --ir-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ir-font-display: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  --ir-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --ir-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ir-dur-fast: 160ms;
+  --ir-dur-med: 280ms;
+
+  /* Pointer Ambient Defaults (updated client-side by glass-interaction.js) */
+  --bg-mx: 50%;
+  --bg-my: 24%;
+}

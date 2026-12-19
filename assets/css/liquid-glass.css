@@ -1,0 +1,204 @@
+/* ==========================================================================
+   Layer 3 — True Dark Liquid Glass Material System (5 Variants)
+   Techniques adapted from nordify/css-liquid-glass & electrikmilk/liquid-css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Variant 1: Navigation Glass (Persistent Sidebar)
+   -------------------------------------------------------------------------- */
+[data-testid="stSidebar"] {
+  background: transparent !important;
+}
+
+[data-testid="stSidebar"] > div:first-child {
+  background: linear-gradient(
+    180deg,
+    rgba(12, 22, 39, 0.78) 0%,
+    rgba(8, 15, 28, 0.72) 55%,
+    rgba(10, 19, 34, 0.78) 100%
+  ) !important;
+  backdrop-filter: blur(var(--ir-nav-blur)) saturate(var(--ir-nav-sat));
+  -webkit-backdrop-filter: blur(var(--ir-nav-blur)) saturate(var(--ir-nav-sat));
+  border-right: 1px solid rgba(114, 221, 247, 0.16) !important;
+  box-shadow:
+    12px 0 38px rgba(2, 6, 16, 0.45),
+    inset -1px 0 0 rgba(234, 246, 255, 0.08);
+}
+
+/* Refine native st.navigation items inside sidebar */
+[data-testid="stSidebarNavLink"] {
+  border-radius: 11px !important;
+  margin: 2px 6px !important;
+  border: 1px solid transparent;
+  transition: background-color var(--ir-dur-fast) var(--ir-ease),
+              border-color var(--ir-dur-fast) var(--ir-ease),
+              box-shadow var(--ir-dur-fast) var(--ir-ease);
+}
+
+[data-testid="stSidebarNavLink"]:hover {
+  background: rgba(114, 221, 247, 0.09) !important;
+  border-color: rgba(114, 221, 247, 0.18);
+}
+
+[data-testid="stSidebarNavLink"][aria-current="page"] {
+  background: linear-gradient(
+    135deg,
+    rgba(46, 134, 222, 0.28) 0%,
+    rgba(114, 221, 247, 0.14) 100%
+  ) !important;
+  border-color: rgba(114, 221, 247, 0.36) !important;
+  box-shadow:
+    0 6px 18px rgba(6, 18, 38, 0.4),
+    inset 0 1px 0 rgba(234, 246, 255, 0.25);
+}
+
+/* --------------------------------------------------------------------------
+   Shared Optical Rim & Cursor-Reactive Specular Surface Engine
+   Applies to keyed native Streamlit containers (.st-key-lg_*)
+   -------------------------------------------------------------------------- */
+[class*="st-key-lg_metric_"],
+[class*="st-key-lg_chart_"],
+[class*="st-key-lg_ctrl_"],
+[class*="st-key-lg_dialog_"] {
+  position: relative;
+  border-radius: var(--ir-radius-lg);
+  border: none !important;
+  transition:
+    box-shadow var(--ir-dur-med) var(--ir-ease),
+    background-color var(--ir-dur-med) var(--ir-ease);
+}
+
+/* Specular directional bevel border (45deg / 225deg nordify + electrikmilk mask-exclude) */
+[class*="st-key-lg_metric_"]::before,
+[class*="st-key-lg_chart_"]::before,
+[class*="st-key-lg_ctrl_"]::before,
+[class*="st-key-lg_dialog_"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 1.25px;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      260px circle at var(--lg-mx, 20%) var(--lg-my, 0%),
+      rgba(168, 236, 255, calc(0.14 + 0.46 * var(--lg-hover, 0))) 0%,
+      transparent 68%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(224, 244, 255, 0.36) 0%,
+      rgba(114, 221, 247, 0.14) 24%,
+      rgba(146, 134, 237, 0.08) 54%,
+      rgba(200, 234, 255, 0.24) 100%
+    );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) exclude, linear-gradient(#000 0 0) content-box;
+}
+
+/* Localized cursor-responsive internal reflection layer */
+[class*="st-key-lg_metric_"]::after,
+[class*="st-key-lg_chart_"]::after,
+[class*="st-key-lg_ctrl_"]::after,
+[class*="st-key-lg_dialog_"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      340px circle at var(--lg-mx, 50%) var(--lg-my, 0%),
+      rgba(114, 221, 247, calc(0.11 * var(--lg-hover, 0))) 0%,
+      rgba(146, 134, 237, calc(0.05 * var(--lg-hover, 0))) 38%,
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(234, 246, 255, 0.065) 0%,
+      rgba(234, 246, 255, 0.01) 34%,
+      transparent 100%
+    );
+}
+
+/* Raise native Streamlit child content above glass layers */
+[class*="st-key-lg_metric_"] > *,
+[class*="st-key-lg_chart_"] > *,
+[class*="st-key-lg_ctrl_"] > *,
+[class*="st-key-lg_dialog_"] > * {
+  position: relative;
+  z-index: 3;
+}
+
+/* --------------------------------------------------------------------------
+   Variant 2: Metric Glass (More transparent, polished optical rim)
+   -------------------------------------------------------------------------- */
+[class*="st-key-lg_metric_"] {
+  padding: 1.05rem 1.2rem;
+  background: linear-gradient(
+    145deg,
+    rgba(24, 46, 74, 0.50) 0%,
+    rgba(13, 25, 44, 0.42) 100%
+  );
+  backdrop-filter: blur(var(--ir-metric-blur)) saturate(var(--ir-metric-sat));
+  -webkit-backdrop-filter: blur(var(--ir-metric-blur)) saturate(var(--ir-metric-sat));
+  box-shadow: var(--ir-shadow-metric);
+}
+
+/* Chromium-only nordify Display-P3-safe SVG optical edge refraction */
+html[data-lg-svg="1"]:not([data-ir-reduced="1"]) [class*="st-key-lg_metric_"] {
+  backdrop-filter: url("#ir-refract-metric") blur(12px) saturate(175%);
+}
+
+/* --------------------------------------------------------------------------
+   Variant 3: Chart Glass (Clear, deeper dark plate for maximum data legibility)
+   -------------------------------------------------------------------------- */
+[class*="st-key-lg_chart_"] {
+  padding: 1.25rem 1.35rem 1.15rem;
+  background: linear-gradient(
+    160deg,
+    rgba(14, 27, 47, 0.66) 0%,
+    rgba(9, 17, 31, 0.60) 100%
+  );
+  backdrop-filter: blur(var(--ir-chart-blur)) saturate(var(--ir-chart-sat));
+  -webkit-backdrop-filter: blur(var(--ir-chart-blur)) saturate(var(--ir-chart-sat));
+  box-shadow: var(--ir-shadow-chart);
+}
+
+/* --------------------------------------------------------------------------
+   Variant 4: Floating Control Glass (Pronounced optical edge behavior)
+   -------------------------------------------------------------------------- */
+[class*="st-key-lg_ctrl_"] {
+  padding: 1.05rem 1.3rem;
+  background: linear-gradient(
+    140deg,
+    rgba(24, 48, 78, 0.58) 0%,
+    rgba(14, 28, 49, 0.48) 100%
+  );
+  backdrop-filter: blur(var(--ir-ctrl-blur)) saturate(var(--ir-ctrl-sat));
+  -webkit-backdrop-filter: blur(var(--ir-ctrl-blur)) saturate(var(--ir-ctrl-sat));
+  box-shadow: var(--ir-shadow-ctrl);
+}
+
+html[data-lg-svg="1"]:not([data-ir-reduced="1"]) [class*="st-key-lg_ctrl_"] {
+  backdrop-filter: url("#ir-refract-ctrl") blur(14px) saturate(180%);
+}
+
+/* --------------------------------------------------------------------------
+   Variant 5: Dialog / Callout Glass (High opacity, deepest elevation)
+   -------------------------------------------------------------------------- */
+[class*="st-key-lg_dialog_"],
+[role="dialog"] {
+  padding: 1.25rem 1.4rem;
+  background: linear-gradient(
+    160deg,
+    rgba(15, 28, 50, 0.90) 0%,
+    rgba(9, 17, 32, 0.86) 100%
+  ) !important;
+  backdrop-filter: blur(var(--ir-dialog-blur)) saturate(var(--ir-dialog-sat));
+  -webkit-backdrop-filter: blur(var(--ir-dialog-blur)) saturate(var(--ir-dialog-sat));
+  box-shadow: var(--ir-shadow-dialog);
+}

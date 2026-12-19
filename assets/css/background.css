@@ -1,0 +1,117 @@
+/* ==========================================================================
+   Layer 1 & 2 — Living Animated Oceanic Background + Streamlit Chrome Harmony
+   ========================================================================== */
+
+html, body {
+  background-color: var(--ir-bg-primary) !important;
+  color: var(--ir-text-primary);
+  font-family: var(--ir-font-sans);
+}
+
+/* Keep Streamlit root containers transparent so the living canvas shines through.
+   CRITICAL: Do NOT override `.stApp`'s native `position: absolute; inset: 0;` —
+   changing it to `position: relative` collapses `.stApp` to height: 0px. */
+.stApp {
+  background: transparent !important;
+  z-index: 1;
+}
+
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+[data-testid="stMainBlockContainer"] {
+  background: transparent !important;
+}
+
+[data-testid="stHeader"] {
+  background: linear-gradient(180deg, rgba(6, 10, 18, 0.72) 0%, rgba(6, 10, 18, 0.0) 100%) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Layer 1: Fixed multi-field ambient light backdrop */
+#ir-ambient-mesh {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--ir-bg-primary);
+  background-image:
+    radial-gradient(58% 48% at var(--bg-mx, 50%) var(--bg-my, 24%), rgba(32, 90, 139, 0.24) 0%, transparent 64%),
+    radial-gradient(52% 46% at 14% 16%, rgba(16, 46, 86, 0.56) 0%, transparent 66%),
+    radial-gradient(48% 44% at 86% 18%, rgba(72, 64, 152, 0.28) 0%, transparent 64%),
+    radial-gradient(46% 42% at 54% 88%, rgba(18, 76, 94, 0.24) 0%, transparent 68%);
+}
+
+/* Drifting slow volumetric light clouds */
+#ir-ambient-mesh .ir-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(92px);
+  opacity: 0.42;
+  will-change: transform;
+  pointer-events: none;
+}
+
+#ir-ambient-mesh .ir-orb-a {
+  width: 44vw;
+  height: 44vw;
+  left: -10vw;
+  top: -12vw;
+  background: radial-gradient(circle, rgba(32, 90, 139, 0.58) 0%, rgba(16, 28, 48, 0) 70%);
+  animation: irOrbDriftA 32s ease-in-out infinite alternate;
+}
+
+#ir-ambient-mesh .ir-orb-b {
+  width: 38vw;
+  height: 38vw;
+  right: -8vw;
+  top: 8vh;
+  background: radial-gradient(circle, rgba(146, 134, 237, 0.34) 0%, rgba(16, 28, 48, 0) 72%);
+  animation: irOrbDriftB 38s ease-in-out infinite alternate;
+}
+
+#ir-ambient-mesh .ir-orb-c {
+  width: 40vw;
+  height: 40vw;
+  left: 28vw;
+  bottom: -16vw;
+  background: radial-gradient(circle, rgba(65, 217, 168, 0.16) 0%, rgba(32, 90, 139, 0.18) 42%, rgba(6, 10, 18, 0) 74%);
+  animation: irOrbDriftC 35s ease-in-out infinite alternate;
+}
+
+/* Extremely subtle optical micro-grain for depth */
+#ir-ambient-mesh::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.025;
+  background-image: radial-gradient(rgba(234, 242, 252, 0.9) 0.5px, transparent 0.5px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+@keyframes irOrbDriftA {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(7vw, 5vh, 0) scale(1.08); }
+}
+
+@keyframes irOrbDriftB {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-6vw, 8vh, 0) scale(0.95); }
+}
+
+@keyframes irOrbDriftC {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(5vw, -6vh, 0) scale(1.06); }
+}
+
+/* Layer 2: Fixed lightweight neural particle network canvas */
+#ir-bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}

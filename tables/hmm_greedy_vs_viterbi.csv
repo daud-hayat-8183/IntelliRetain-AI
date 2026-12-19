@@ -1,0 +1,8 @@
+signal,"greedy (online, filtered argmax)",viterbi (best full path)
+M,neutral,neutral
+L,at_risk,at_risk
+L,at_risk,at_risk
+M,neutral,at_risk
+M,neutral,at_risk
+L,at_risk,at_risk
+L,at_risk,at_risk

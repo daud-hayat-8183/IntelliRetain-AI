@@ -1,0 +1,241 @@
+{
+  "customers": 5435,
+  "monthly_budget": 500000,
+  "n_runs": 20,
+  "horizon_months": 6,
+  "scenarios": {
+    "base (PKR 500k)": {
+      "q_learning": {
+        "spend": 232057.5,
+        "spend_sd": 1031.16,
+        "incremental": 2306700.0,
+        "incremental_sd": 93774.28,
+        "net_benefit": 2074642.5,
+        "net_sd": 93365.28,
+        "net_min": 1891455.0,
+        "net_max": 2219940.0,
+        "ROI_%": 893.97,
+        "ROI_sd": 38.85
+      },
+      "wait": {
+        "spend": 0.0,
+        "spend_sd": 0.0,
+        "incremental": 0.0,
+        "incremental_sd": 0.0,
+        "net_benefit": 0.0,
+        "net_sd": 0.0,
+        "net_min": 0.0,
+        "net_max": 0.0,
+        "ROI_%": NaN,
+        "ROI_sd": NaN
+      },
+      "sms_high_risk": {
+        "spend": 393698.75,
+        "spend_sd": 3621.24,
+        "incremental": 3456450.0,
+        "incremental_sd": 107613.45,
+        "net_benefit": 3062751.25,
+        "net_sd": 107087.33,
+        "net_min": 2837500.0,
+        "net_max": 3203025.0,
+        "ROI_%": 777.97,
+        "ROI_sd": 27.15
+      }
+    },
+    "budget -40% (PKR 300k)": {
+      "q_learning": {
+        "spend": 232057.5,
+        "spend_sd": 1031.16,
+        "incremental": 2306700.0,
+        "incremental_sd": 93774.28,
+        "net_benefit": 2074642.5,
+        "net_sd": 93365.28,
+        "net_min": 1891455.0,
+        "net_max": 2219940.0,
+        "ROI_%": 893.97,
+        "ROI_sd": 38.85
+      },
+      "wait": {
+        "spend": 0.0,
+        "spend_sd": 0.0,
+        "incremental": 0.0,
+        "incremental_sd": 0.0,
+        "net_benefit": 0.0,
+        "net_sd": 0.0,
+        "net_min": 0.0,
+        "net_max": 0.0,
+        "ROI_%": NaN,
+        "ROI_sd": NaN
+      },
+      "sms_high_risk": {
+        "spend": 393698.75,
+        "spend_sd": 3621.24,
+        "incremental": 3456450.0,
+        "incremental_sd": 107613.45,
+        "net_benefit": 3062751.25,
+        "net_sd": 107087.33,
+        "net_min": 2837500.0,
+        "net_max": 3203025.0,
+        "ROI_%": 777.97,
+        "ROI_sd": 27.15
+      }
+    },
+    "cost shock x1.5 (PKR 500k)": {
+      "q_learning": {
+        "spend": 348086.25,
+        "spend_sd": 1546.75,
+        "incremental": 2306700.0,
+        "incremental_sd": 93774.28,
+        "net_benefit": 1958613.75,
+        "net_sd": 93164.39,
+        "net_min": 1775182.5,
+        "net_max": 2103660.0,
+        "ROI_%": 562.65,
+        "ROI_sd": 25.9
+      },
+      "wait": {
+        "spend": 0.0,
+        "spend_sd": 0.0,
+        "incremental": 0.0,
+        "incremental_sd": 0.0,
+        "net_benefit": 0.0,
+        "net_sd": 0.0,
+        "net_min": 0.0,
+        "net_max": 0.0,
+        "ROI_%": NaN,
+        "ROI_sd": NaN
+      },
+      "sms_high_risk": {
+        "spend": 590548.12,
+        "spend_sd": 5431.86,
+        "incremental": 3456450.0,
+        "incremental_sd": 107613.45,
+        "net_benefit": 2865901.88,
+        "net_sd": 106869.32,
+        "net_min": 2643000.0,
+        "net_max": 3004537.5,
+        "ROI_%": 485.32,
+        "ROI_sd": 18.1
+      }
+    },
+    "stress: tight cap (PKR 13,000)": {
+      "q_learning": {
+        "spend": 78000.0,
+        "spend_sd": 0.0,
+        "incremental": 988200.0,
+        "incremental_sd": 62480.19,
+        "net_benefit": 910200.0,
+        "net_sd": 62480.19,
+        "net_min": 795000.0,
+        "net_max": 1060500.0,
+        "ROI_%": 1166.92,
+        "ROI_sd": 80.1
+      },
+      "wait": {
+        "spend": 0.0,
+        "spend_sd": 0.0,
+        "incremental": 0.0,
+        "incremental_sd": 0.0,
+        "net_benefit": 0.0,
+        "net_sd": 0.0,
+        "net_min": 0.0,
+        "net_max": 0.0,
+        "ROI_%": NaN,
+        "ROI_sd": NaN
+      },
+      "sms_high_risk": {
+        "spend": 78000.0,
+        "spend_sd": 0.0,
+        "incremental": 685350.0,
+        "incremental_sd": 58163.81,
+        "net_benefit": 607350.0,
+        "net_sd": 58163.81,
+        "net_min": 493500.0,
+        "net_max": 723000.0,
+        "ROI_%": 778.65,
+        "ROI_sd": 74.57
+      }
+    }
+  },
+  "paired": [
+    {
+      "scenario": "base (PKR 500k)",
+      "comparison": "q_learning - wait",
+      "mean_diff": 2074642.5,
+      "sd": 93365.28,
+      "ci95_low": 2030946.2,
+      "ci95_high": 2118338.8,
+      "runs_better": "20/20"
+    },
+    {
+      "scenario": "base (PKR 500k)",
+      "comparison": "q_learning - sms_high_risk",
+      "mean_diff": -988108.75,
+      "sd": 57937.64,
+      "ci95_low": -1015224.4,
+      "ci95_high": -960993.1,
+      "runs_better": "0/20"
+    },
+    {
+      "scenario": "budget -40% (PKR 300k)",
+      "comparison": "q_learning - wait",
+      "mean_diff": 2074642.5,
+      "sd": 93365.28,
+      "ci95_low": 2030946.2,
+      "ci95_high": 2118338.8,
+      "runs_better": "20/20"
+    },
+    {
+      "scenario": "budget -40% (PKR 300k)",
+      "comparison": "q_learning - sms_high_risk",
+      "mean_diff": -988108.75,
+      "sd": 57937.64,
+      "ci95_low": -1015224.4,
+      "ci95_high": -960993.1,
+      "runs_better": "0/20"
+    },
+    {
+      "scenario": "cost shock x1.5 (PKR 500k)",
+      "comparison": "q_learning - wait",
+      "mean_diff": 1958613.75,
+      "sd": 93164.39,
+      "ci95_low": 1915011.48,
+      "ci95_high": 2002216.02,
+      "runs_better": "20/20"
+    },
+    {
+      "scenario": "cost shock x1.5 (PKR 500k)",
+      "comparison": "q_learning - sms_high_risk",
+      "mean_diff": -907288.12,
+      "sd": 58339.86,
+      "ci95_low": -934592.02,
+      "ci95_high": -879984.23,
+      "runs_better": "0/20"
+    },
+    {
+      "scenario": "stress: tight cap (PKR 13,000)",
+      "comparison": "q_learning - wait",
+      "mean_diff": 910200.0,
+      "sd": 62480.19,
+      "ci95_low": 880958.37,
+      "ci95_high": 939441.63,
+      "runs_better": "20/20"
+    },
+    {
+      "scenario": "stress: tight cap (PKR 13,000)",
+      "comparison": "q_learning - sms_high_risk",
+      "mean_diff": 302850.0,
+      "sd": 75413.96,
+      "ci95_low": 267555.18,
+      "ci95_high": 338144.82,
+      "runs_better": "20/20"
+    }
+  ],
+  "month3_roi_p5": 793.0877704227245,
+  "initial_risk_mix": [
+    422,
+    936,
+    4077
+  ],
+  "note": "All financial figures are simulated; action effects are assumptions from the data dictionary, not historical evidence."
+}

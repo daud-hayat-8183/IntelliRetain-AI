@@ -1,0 +1,55 @@
+# ============================================================================
+# IntelliRetain AI — Git Ignore Rules
+# Excludes virtual environments, credentials, caches, OS files, and all
+# workspace AI/skill directories while preserving .streamlit/config.toml.
+# ============================================================================
+
+# Exclude all hidden dotfiles and AI/IDE directories by default
+.*
+
+# Explicitly allow required repo metadata and Streamlit app theme config
+!.gitignore
+!.streamlit/
+!.streamlit/config.toml
+
+# Never commit Streamlit secrets or credentials
+.streamlit/secrets.toml
+.env
+.env.*
+*.pem
+*.key
+*credentials*.json
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Unnecessary AI skill directories & lockfiles
+skills/
+data/skills/
+skills-lock.json
+
+# Python build, cache, and test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo

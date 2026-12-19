@@ -1,0 +1,348 @@
+/* ==========================================================================
+   Reusable UI Components, Typography, Tables, Controls & Interactive Polish
+   ========================================================================== */
+
+/* Headings & Tabular Numbers */
+h1, h2, h3, .ir-title {
+  font-family: var(--ir-font-display) !important;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+[data-testid="stMetricValue"],
+[data-testid="stMetricDelta"],
+.ir-num,
+.ir-kpi-value,
+table td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sidebar Brand Header */
+.ir-brand-card {
+  padding: 0.75rem 0.85rem;
+  margin-bottom: 0.6rem;
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(26, 52, 84, 0.48), rgba(10, 20, 36, 0.42));
+  border: 1px solid rgba(114, 221, 247, 0.22);
+  box-shadow: inset 0 1px 0 rgba(234, 246, 255, 0.22);
+}
+
+.ir-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.ir-brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ir-font-display);
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: -0.04em;
+  color: #EAF6FF;
+  background: linear-gradient(135deg, rgba(114, 221, 247, 0.34), rgba(146, 134, 237, 0.34));
+  border: 1px solid rgba(114, 221, 247, 0.48);
+  box-shadow:
+    0 4px 14px rgba(14, 52, 92, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.ir-brand-name {
+  font-family: var(--ir-font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ir-text-primary);
+  line-height: 1.15;
+}
+
+.ir-brand-sub {
+  font-size: 0.73rem;
+  color: var(--ir-text-secondary);
+  margin-top: 2px;
+}
+
+/* Page Header Component */
+.ir-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.8rem 1.5rem;
+  padding: 0.2rem 0 0.85rem;
+  margin-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(114, 221, 247, 0.14);
+}
+
+.ir-page-title {
+  font-family: var(--ir-font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--ir-text-primary);
+  margin: 0;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+}
+
+.ir-page-subtitle {
+  font-size: 0.92rem;
+  color: var(--ir-text-secondary);
+  margin: 0.3rem 0 0;
+  max-width: 72ch;
+  line-height: 1.45;
+}
+
+.ir-page-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+/* Reusable Semantic Status Pills */
+.ir-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.26rem 0.68rem;
+  border-radius: var(--ir-radius-pill);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  border: 1px solid rgba(114, 221, 247, 0.26);
+  background: rgba(16, 32, 54, 0.64);
+  color: var(--ir-text-primary);
+}
+
+.ir-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ir-pill--info    { border-color: rgba(114, 182, 255, 0.36); background: rgba(114, 182, 255, 0.14); color: #CBE4FF; }
+.ir-pill--success { border-color: rgba(65, 217, 168, 0.38);  background: rgba(65, 217, 168, 0.14);  color: #B6F7E2; }
+.ir-pill--warning { border-color: rgba(245, 183, 94, 0.40);  background: rgba(245, 183, 94, 0.14);  color: #FDE2B8; }
+.ir-pill--danger  { border-color: rgba(255, 114, 126, 0.42); background: rgba(255, 114, 126, 0.15); color: #FFD0D5; }
+.ir-pill--indigo  { border-color: rgba(146, 134, 237, 0.40); background: rgba(146, 134, 237, 0.15); color: #DFDAFF; }
+
+/* Custom Glass KPI Card (for crisp multi-metric hero grids) */
+.ir-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.ir-kpi-card {
+  position: relative;
+  padding: 1.05rem 1.15rem;
+  border-radius: var(--ir-radius-md);
+  background: linear-gradient(148deg, rgba(24, 46, 74, 0.52) 0%, rgba(12, 23, 41, 0.44) 100%);
+  backdrop-filter: blur(var(--ir-metric-blur)) saturate(var(--ir-metric-sat));
+  -webkit-backdrop-filter: blur(var(--ir-metric-blur)) saturate(var(--ir-metric-sat));
+  box-shadow: var(--ir-shadow-metric);
+  transition: transform var(--ir-dur-fast) var(--ir-ease), box-shadow var(--ir-dur-med) var(--ir-ease);
+  overflow: hidden;
+}
+
+.ir-kpi-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.15px;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(220px circle at var(--lg-mx, 18%) var(--lg-my, 0%),
+      rgba(168, 236, 255, calc(0.18 + 0.46 * var(--lg-hover, 0))), transparent 70%),
+    linear-gradient(135deg, rgba(224, 244, 255, 0.36) 0%, rgba(114, 221, 247, 0.12) 40%, rgba(146, 134, 237, 0.18) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) exclude, linear-gradient(#000 0 0) content-box;
+}
+
+.ir-kpi-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    260px circle at var(--lg-mx, 50%) var(--lg-my, 0%),
+    rgba(114, 221, 247, calc(0.14 * var(--lg-hover, 0))),
+    transparent 70%
+  );
+}
+
+.ir-kpi-card:hover {
+  transform: translateY(-2px);
+}
+
+.ir-kpi-label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ir-text-secondary);
+  margin-bottom: 0.35rem;
+}
+
+.ir-kpi-value {
+  font-family: var(--ir-font-display);
+  font-size: 1.62rem;
+  font-weight: 700;
+  color: var(--ir-text-primary);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.ir-kpi-sub {
+  font-size: 0.76rem;
+  color: var(--ir-text-secondary);
+  margin-top: 0.36rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ir-kpi-accent-cyan   .ir-kpi-value { color: #EAF6FF; }
+.ir-kpi-accent-danger .ir-kpi-value { color: #FFB3BA; }
+.ir-kpi-accent-success .ir-kpi-value { color: #9CF2D5; }
+.ir-kpi-accent-warning .ir-kpi-value { color: #FDE0AE; }
+
+/* Card Section Header */
+.ir-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.55rem;
+}
+
+.ir-section-title {
+  font-family: var(--ir-font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ir-text-primary);
+  margin: 0;
+}
+
+.ir-section-note {
+  font-size: 0.78rem;
+  color: var(--ir-text-secondary);
+  margin: 0.12rem 0 0;
+}
+
+/* Probability & Budget Progress Meters */
+.ir-meter-wrap {
+  margin: 0.45rem 0 0.75rem;
+}
+
+.ir-meter-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--ir-text-secondary);
+  margin-bottom: 0.3rem;
+}
+
+.ir-meter-labels strong {
+  color: var(--ir-text-primary);
+  font-family: var(--ir-font-mono);
+}
+
+.ir-meter-track {
+  width: 100%;
+  height: 9px;
+  border-radius: var(--ir-radius-pill);
+  background: rgba(148, 175, 206, 0.14);
+  overflow: hidden;
+  border: 1px solid rgba(114, 221, 247, 0.14);
+}
+
+.ir-meter-fill {
+  height: 100%;
+  border-radius: inherit;
+  transition: width 420ms var(--ir-ease);
+}
+
+/* Methodology & Transparency Callout */
+.ir-callout {
+  padding: 0.9rem 1.05rem;
+  border-radius: 13px;
+  border: 1px solid rgba(114, 182, 255, 0.28);
+  background: rgba(14, 29, 52, 0.66);
+  color: var(--ir-text-primary);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin: 0.5rem 0 0.9rem;
+}
+
+.ir-callout--warning {
+  border-color: rgba(245, 183, 94, 0.36);
+  background: rgba(54, 38, 14, 0.42);
+}
+
+.ir-callout--success {
+  border-color: rgba(65, 217, 168, 0.34);
+  background: rgba(12, 46, 38, 0.42);
+}
+
+.ir-callout strong {
+  color: #FFFFFF;
+}
+
+.ir-callout code,
+.ir-page-subtitle code,
+.ir-section-note code {
+  font-family: var(--ir-font-mono);
+  font-size: 0.82em;
+  padding: 0.1rem 0.36rem;
+  border-radius: 6px;
+  background: rgba(114, 221, 247, 0.12);
+  border: 1px solid rgba(114, 221, 247, 0.22);
+  color: #B8F1FF;
+}
+
+/* Native Streamlit Widget Refinements (focus-visible, glass inputs, buttons) */
+.stButton > button,
+.stDownloadButton > button,
+.stFormSubmitButton > button {
+  border-radius: 11px !important;
+  font-weight: 600 !important;
+  transition: background-color var(--ir-dur-fast) var(--ir-ease),
+              border-color var(--ir-dur-fast) var(--ir-ease),
+              box-shadow var(--ir-dur-fast) var(--ir-ease) !important;
+}
+
+.stButton > button:focus-visible,
+.stDownloadButton > button:focus-visible,
+.stFormSubmitButton > button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="tab"]:focus-visible {
+  outline: 2px solid var(--ir-cyan) !important;
+  outline-offset: 2px !important;
+}
+
+/* Dataframe legibility inside Chart Glass */
+[data-testid="stDataFrame"] {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Subtle page entrance animation (single orchestrated reveal) */
+@keyframes irPageEnter {
+  from { opacity: 0.01; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+[data-testid="stMainBlockContainer"] {
+  animation: irPageEnter 240ms var(--ir-ease);
+}

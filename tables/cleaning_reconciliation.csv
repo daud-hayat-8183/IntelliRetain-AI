@@ -1,0 +1,8 @@
+step,rows,net_value
+raw,1067371,19287251.0
+drop missing Customer ID,824364,16648292.0
+drop non-product codes,820628,16714812.0
+drop price <= 0,820567,16714812.0
+keep months 1-24,802978,16375693.0
+-> sales lines,785392,16921234.0
+-> return/cancel lines,17586,-545542.0

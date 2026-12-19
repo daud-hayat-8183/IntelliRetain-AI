@@ -1,0 +1,64 @@
+{
+  "features": [
+    "recency",
+    "never_purchased",
+    "tenure",
+    "freq_3m",
+    "freq_6m",
+    "freq_all",
+    "active_months_6",
+    "monetary_3m",
+    "monetary_6m",
+    "monetary_all",
+    "avg_order_value",
+    "visit_trend",
+    "revenue_trend",
+    "returns_3m",
+    "returns_6m",
+    "returns_all",
+    "return_rate",
+    "hmm_engaged",
+    "hmm_neutral",
+    "hmm_at_risk",
+    "hmm_loglik_pm"
+  ],
+  "churn_model": "decision_tree",
+  "churn_params": {
+    "max_depth": 5,
+    "min_samples_leaf": 50
+  },
+  "churn_threshold": 0.1,
+  "breakeven_threshold": 0.18181818181818182,
+  "cost_fp": 2,
+  "cost_fn": 9,
+  "family_thresholds": {
+    "logistic_regression": 0.1,
+    "decision_tree": 0.1,
+    "random_forest": 0.13,
+    "rbf_svm": 0.01
+  },
+  "purchase_model": "random_forest",
+  "purchase_params": {
+    "max_depth": 6,
+    "min_samples_leaf": 20
+  },
+  "all_churn_params": {
+    "logistic_regression": {
+      "C": 10.0
+    },
+    "decision_tree": {
+      "max_depth": 5,
+      "min_samples_leaf": 50
+    },
+    "random_forest": {
+      "max_depth": 6,
+      "min_samples_leaf": 20
+    },
+    "rbf_svm": {
+      "C": 0.5,
+      "gamma": 0.02
+    }
+  },
+  "seed": 42,
+  "frozen_before_test": true
+}
